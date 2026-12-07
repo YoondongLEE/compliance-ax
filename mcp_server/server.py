@@ -44,7 +44,7 @@ def lookup_recall(cert:str,model:str="",*,db)->list[dict]:
     return rows(db,"select * from product_recalls where (cert=? and cert<>'') or (model=? and model<>'') or id in(select recall_id from recall_tokens where cert=?) limit 100",(key(cert),norm(model),key(cert)))
 @tool
 def get_compliance_rules(*,db)->list[dict]:
-    """고정된 PoC 검수 규칙과 조치 안내를 읽습니다."""
+    """사전 검수 규칙과 조치 안내를 읽습니다."""
     return rows(db,"select * from validation_rules order by code")
 @tool
 def validate_product(request_id:int,*,db)->dict:

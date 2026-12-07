@@ -6,9 +6,9 @@ from src.core import DB,ROOT,FIELDS,connect,rows,parse_upload,submit,run,report,
 st.set_page_config(page_title="Compliance AX",layout="wide")
 st.sidebar.title("Compliance AX")
 page=st.sidebar.radio("운영 메뉴",["검수 현황","상품 등록 및 검수","검수 결과 조회","운영 데이터 분석","실행 이력"])
-st.sidebar.caption("국가기술표준원 과거 스냅샷 · 모의 운영")
+st.sidebar.caption("국가기술표준원 인증·리콜 스냅샷")
 st.title(page)
-st.caption("PASS는 PoC 규칙 충족을 의미합니다. 현재 인증 유효성 및 판매 가능 여부는 별도 확인이 필요합니다.")
+st.caption("PASS: 스냅샷 기반 사전 검수 기준 충족 · REVIEW: 추가 확인 · HOLD: 등록 보류 권고")
 if not DB.exists(): st.info("README의 bootstrap 명령으로 원천을 먼저 적재하세요.");st.stop()
 with closing(connect()) as db:
     def frame(sql,*params): return pd.read_sql_query(sql,db,params=params)
