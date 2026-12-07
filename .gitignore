@@ -1,0 +1,26 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+data/*.db*
+*.building
+
+
+# Local data and generated artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+reports/*.xlsx
+reports/Compliance_AX_Portfolio.*
+*.zip
+.DS_Store
+.env.*
+!.env.example
+venv/

@@ -1,0 +1,1449 @@
+{
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "timing_disk": {
+    "100": {
+      "seconds": [
+        0.003902515000049789,
+        0.0034560049999754483,
+        0.003350810000029014,
+        0.003555208999955539,
+        0.003585557000008066
+      ],
+      "median": 0.003555208999955539,
+      "per_second": 28127.741576163477
+    },
+    "1000": {
+      "seconds": [
+        0.03425175300003502,
+        0.03219239099996685,
+        0.03209262600000784,
+        0.0315276559999802,
+        0.03361692400000038
+      ],
+      "median": 0.03219239099996685,
+      "per_second": 31063.241000055878
+    }
+  },
+  "file_run_seconds": 0.06765159799999765,
+  "states": {
+    "PASS": 599,
+    "REVIEW": 321,
+    "HOLD": 80
+  },
+  "binary": {
+    "tp": 401,
+    "fp": 0,
+    "fn": 0,
+    "tn": 599,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  },
+  "rules": {
+    "missing": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 0,
+      "tn": 950,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "unknown": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 0,
+      "tn": 950,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "inactive": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "tn": 980,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "status": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1000,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0
+    },
+    "model": {
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 900,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "maker": {
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 900,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "category": {
+      "tp": 99,
+      "fp": 0,
+      "fn": 0,
+      "tn": 901,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "recall": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 990,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "candidate": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1000,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0
+    },
+    "duplicate": {
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 900,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "multiple": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "tn": 980,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "insufficient": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1000,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0
+    }
+  },
+  "patterns": [
+    {
+      "code": "duplicate",
+      "occurrences": 100,
+      "frequency_rank": 1
+    },
+    {
+      "code": "maker",
+      "occurrences": 100,
+      "frequency_rank": 1
+    },
+    {
+      "code": "model",
+      "occurrences": 100,
+      "frequency_rank": 1
+    },
+    {
+      "code": "category",
+      "occurrences": 99,
+      "frequency_rank": 2
+    },
+    {
+      "code": "missing",
+      "occurrences": 50,
+      "frequency_rank": 3
+    }
+  ],
+  "categories": [
+    {
+      "category": "모의 입력 오류",
+      "total": 99,
+      "flagged": 99,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "생활용품>스키용구>스키바인딩(알파인용)",
+      "total": 2,
+      "flagged": 2,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>교류전원을 사용하는 공기청정기>공기청정기",
+      "total": 2,
+      "flagged": 2,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>전기온수기>전기온수기",
+      "total": 2,
+      "flagged": 2,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기용품보호용부품>퓨즈>퓨즈",
+      "total": 2,
+      "flagged": 2,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전원용커패시터및전원필터>커패시터및전원필터>X·Y커패시터",
+      "total": 2,
+      "flagged": 2,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "기계금속>가정용압력냄비및압력솥>압력솥",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "기계금속>휴대용예초기의날및보호덮개>휴대용예초기보호덮개",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "생활용품>가스라이터>가스라이터",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "생활용품>기름난로>기름난로",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "생활용품>비비탄총>성인용비비탄총",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "생활용품>비비탄총>청소년용비비탄총",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "안전확인대상생활용품>생활용품>온열팩>온열팩",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "어린이>유아용캐리어",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "어린이>자동차용어린이보호장치",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "오디오·비디오응용기기>디스크플래이어>디스크플래이어",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "오디오·비디오응용기기>오디오프로세서>오디오프로세서(오디오믹서포함)",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "완구",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>구강청결기>구강세척기",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>전기건조기>전기건조기",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>전기건조기>회전형전기건조기",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>전기다리미 및 전기프레스기>스팀다리미",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>전기보온기및전기온장고>전기보온기",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>전기소독기>전기소독기",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>전기온수매트>전기온수매트",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>주방용전열기구>전기오븐기기",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기>직류전원을사용하는전기찜질기발보온기>전기찜질기",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기기기용스위치>스위치>전기기기용 스위치",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기설비용부속품 및 연결부품>전기설비용 부속품 및 연결부품>상호연결커플러",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기설비용부속품및연결부품>전기설비용부속품및연결부품>케이블릴",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전기저장장치 구성품>리튬이차단전지>리튬이차단전지",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전동공구>교류전원을 사용하는 전동공구>트리밍기 등 기타 전동공구",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전동공구>교류전원을사용하는전동공구>전기드라이버",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전동공구>교류전원을사용하는전동공구>전기햄머",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "전동공구>직류전원을 사용하는 충전용 전동공구>기타",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "정보·통신·사무기기>노트북컴퓨터>태블릿 PC",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "정보통신 사무기기>단전지>단전지",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "조명기기>그밖의램프>백열전구",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "조명기기>일반조명기구>PLS조명기구",
+      "total": 1,
+      "flagged": 1,
+      "flagged_pct": 100.0
+    },
+    {
+      "category": "안전확인대상어린이제품>어린이>완구>완구",
+      "total": 5,
+      "flagged": 4,
+      "flagged_pct": 80.0
+    },
+    {
+      "category": "오디오·비디오 응용기기>텔레비전수상기>텔레비전수상기",
+      "total": 4,
+      "flagged": 3,
+      "flagged_pct": 75.0
+    },
+    {
+      "category": "전기기기>유체펌프>유체펌프",
+      "total": 4,
+      "flagged": 3,
+      "flagged_pct": 75.0
+    },
+    {
+      "category": "안전인증대상어린이제품>어린이>어린이놀이기구>어린이놀이기구",
+      "total": 13,
+      "flagged": 9,
+      "flagged_pct": 69.2
+    },
+    {
+      "category": "오디오·비디오 응용기기>디스크 플레이어>디스크 플레이어",
+      "total": 3,
+      "flagged": 2,
+      "flagged_pct": 66.7
+    },
+    {
+      "category": "정보통신사무기기>직류전원장치>직류전원장치",
+      "total": 20,
+      "flagged": 11,
+      "flagged_pct": 55.0
+    },
+    {
+      "category": "전기용품보호용부품>차단기>누전차단기",
+      "total": 6,
+      "flagged": 3,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>전기액체가열기기>전기보온밥솥",
+      "total": 4,
+      "flagged": 2,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기용스위치>스위치>전자식스위치",
+      "total": 4,
+      "flagged": 2,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "조명기기>일반조명기구>투광조명기구",
+      "total": 4,
+      "flagged": 2,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "생활용품>헬스기구>스텝퍼",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "안전확인대상어린이제품>어린이>학용품>학용품",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "어린이>유모차",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "어린이>유아용의자",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "어린이>합성수지제 어린이제품",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>모발관리기>모발건조기",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>전기담요및매트전기침대>전기요",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>전기담요및매트전기침대>전기침대",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>전기세탁기및탈수기>전기세탁기",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>전기액체 가열기기>전기냄비",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>전기충전기>전기충전기",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>주방용 전열기구>핫플레이트",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>폐열 회수 환기장치>폐열 회수 환기장치",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기설비용부속품및연결부품>전기설비용부속품및연결부품>전기기기용접속기류(전원분배기포함)",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기용품보호용부품>퓨즈>온도퓨즈",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "조명기기>그밖의 램프>LED램프(모듈)",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "조명기기>그밖의조명기구>할로겐등기구",
+      "total": 2,
+      "flagged": 1,
+      "flagged_pct": 50.0
+    },
+    {
+      "category": "전기기기>전기냉장·냉동기기>전기냉장·냉동기기",
+      "total": 18,
+      "flagged": 8,
+      "flagged_pct": 44.4
+    },
+    {
+      "category": "오디오·비디오응용기기>텔레비전수상기>텔레비전수상기",
+      "total": 9,
+      "flagged": 4,
+      "flagged_pct": 44.4
+    },
+    {
+      "category": "어린이>어린이놀이기구",
+      "total": 35,
+      "flagged": 15,
+      "flagged_pct": 42.9
+    },
+    {
+      "category": "전기기기>팬레인지후드>선풍기",
+      "total": 7,
+      "flagged": 3,
+      "flagged_pct": 42.9
+    },
+    {
+      "category": "조명기기>안정기및램프제어장치>조명기구용컨버터(LED전원공급장치포함)",
+      "total": 20,
+      "flagged": 8,
+      "flagged_pct": 40.0
+    },
+    {
+      "category": "전기기기>교류 전원을 사용하는 주방용 전동기기>후드믹서",
+      "total": 5,
+      "flagged": 2,
+      "flagged_pct": 40.0
+    },
+    {
+      "category": "전기용품보호용부품>차단기>배선용차단기",
+      "total": 5,
+      "flagged": 2,
+      "flagged_pct": 40.0
+    },
+    {
+      "category": "어린이>유아용섬유제품",
+      "total": 64,
+      "flagged": 25,
+      "flagged_pct": 39.1
+    },
+    {
+      "category": "정보·통신·사무기기>전지(충전지만해당)>전지",
+      "total": 49,
+      "flagged": 19,
+      "flagged_pct": 38.8
+    },
+    {
+      "category": "조명기기>일반조명기구>LED등기구",
+      "total": 34,
+      "flagged": 13,
+      "flagged_pct": 38.2
+    },
+    {
+      "category": "전기기기>교류전원을사용하는공기청정기>공기청정기",
+      "total": 8,
+      "flagged": 3,
+      "flagged_pct": 37.5
+    },
+    {
+      "category": "어린이>학용품",
+      "total": 11,
+      "flagged": 4,
+      "flagged_pct": 36.4
+    },
+    {
+      "category": "어린이>완구",
+      "total": 130,
+      "flagged": 46,
+      "flagged_pct": 35.4
+    },
+    {
+      "category": "정보·통신·사무기기>전지(충전지만 해당)>전지",
+      "total": 26,
+      "flagged": 9,
+      "flagged_pct": 34.6
+    },
+    {
+      "category": "정보·통신·사무기기>컴퓨터용 전원공급장치>컴퓨터용 전원공급장치",
+      "total": 9,
+      "flagged": 3,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "전기설비용부속품및연결부품>전기설비용부속품및연결부품>플러그및콘센트",
+      "total": 6,
+      "flagged": 2,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "생활용품>이륜자전거>전기자전거",
+      "total": 3,
+      "flagged": 1,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "전기기기>전기냉장·냉동기기>제빙기",
+      "total": 3,
+      "flagged": 1,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "전기기기>전기세탁기 및 탈수기>전기세탁기",
+      "total": 3,
+      "flagged": 1,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "전기기기>전기액체가열기기>전기냄비",
+      "total": 3,
+      "flagged": 1,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "전기기기>전기차 충전기>전기차 충전기",
+      "total": 3,
+      "flagged": 1,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "전기기기>주방용전열기구>핫플레이트",
+      "total": 3,
+      "flagged": 1,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "전기기기용스위치>전자개폐기>전자개폐기",
+      "total": 3,
+      "flagged": 1,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "전기용품보호용 부품>차단기>배선용차단기",
+      "total": 3,
+      "flagged": 1,
+      "flagged_pct": 33.3
+    },
+    {
+      "category": "정보·통신·사무기기>컴퓨터용전원공급장치>컴퓨터용전원공급장치",
+      "total": 10,
+      "flagged": 3,
+      "flagged_pct": 30.0
+    },
+    {
+      "category": "정보·통신·사무기기>프린터>프린터",
+      "total": 7,
+      "flagged": 2,
+      "flagged_pct": 28.6
+    },
+    {
+      "category": "정보·통신·사무기기>모니터>모니터",
+      "total": 16,
+      "flagged": 4,
+      "flagged_pct": 25.0
+    },
+    {
+      "category": "전기기기>화장실용전기기기>자동세정건조식변기",
+      "total": 4,
+      "flagged": 1,
+      "flagged_pct": 25.0
+    },
+    {
+      "category": "전기기기용스위치>스위치>전자식 스위치",
+      "total": 4,
+      "flagged": 1,
+      "flagged_pct": 25.0
+    },
+    {
+      "category": "조명기기>백열등기구>백열등기구·전기스탠드",
+      "total": 9,
+      "flagged": 2,
+      "flagged_pct": 22.2
+    },
+    {
+      "category": "전기기기>냉방기>냉방기",
+      "total": 10,
+      "flagged": 2,
+      "flagged_pct": 20.0
+    },
+    {
+      "category": "어린이>어린이 놀이기구",
+      "total": 23,
+      "flagged": 4,
+      "flagged_pct": 17.4
+    },
+    {
+      "category": "전기기기>주방용전열기구>기타",
+      "total": 6,
+      "flagged": 1,
+      "flagged_pct": 16.7
+    },
+    {
+      "category": "어린이>유아용 섬유제품",
+      "total": 25,
+      "flagged": 4,
+      "flagged_pct": 16.0
+    },
+    {
+      "category": "전기기기>전기마사지기>전기마사지기",
+      "total": 7,
+      "flagged": 1,
+      "flagged_pct": 14.3
+    },
+    {
+      "category": "정보·통신·사무기기>노트북컴퓨터>노트북컴퓨터",
+      "total": 7,
+      "flagged": 1,
+      "flagged_pct": 14.3
+    },
+    {
+      "category": "생활용품>야외운동기구>야외운동기구",
+      "total": 10,
+      "flagged": 1,
+      "flagged_pct": 10.0
+    },
+    {
+      "category": "정보통신 사무기기>직류전원장치>직류전원장치",
+      "total": 9,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기담요 및 매트 전기침대>전기요",
+      "total": 5,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기냉장·냉동기기>전기냉수기",
+      "total": 4,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기설비용부속품및연결부품>전기설비용부속품및연결부품>상호연결커플러",
+      "total": 4,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "어린이>어린이용물놀이기구",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류전원을사용하는주방용전동기기>기타주방용전동기기",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기담요및매트전기침대>전기매트",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기청소기>진공청소기",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전열기구>전기스토브",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기설비용부속품 및 연결부품>전기설비용 부속품 및 연결부품>플러그 및 콘센트",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기용품보호용 부품>차단기>누전차단기",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "정보·통신·사무기기>노트북컴퓨터>노트북 컴퓨터",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>안정기내장형램프>안정기내장형램프(LED용포함)",
+      "total": 3,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "생활용품>승차용 안전모>승차용 안전모",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "생활용품>승차용안전모>승차용눈보호구",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "생활용품>운동용안전모>자전거용안전모",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "생활용품>이륜자전거>일반용자전거",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>식기세척기 및 식기건조기>전기식기세척기",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>식기세척기및식기건조기>전기식기세척기",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기액체 가열기기>증기조리기 등 기타 액체가열기기",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기액체가열기기>전기주전자",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기차충전기>전기차충전기",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전자레인지>전자레인지",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>주방용 전열기구>전기오븐기기",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>주방용전열기구>전기휴대형그릴",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기용스위치>스위치>제어회로용 스위치",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전선및전원코드>전선케이블및코드류>절연전선(공칭단면적95㎟이하)",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "정보·통신·사무기기>복사기>복사기",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>안정기 내장형램프>안정기 내장형램프(LED용 포함)",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>일반조명기구>형광등기구",
+      "total": 2,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "건축>실내용바닥재>실내용바닥재",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "생활용품>디지털도어록>디지털도어록",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "생활용품>물놀이기구>공기주입물놀이기구",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "생활용품>승차용 안전모>승차용 눈보호구",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "생활용품>전동보드>전동킥보드",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "실내용바닥재>PVC바닥재",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "안전확인대상생활용품>생활용품>승차용안전모>승차용눈보호구",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "안전확인대상생활용품>생활용품>전동보드>전동킥보드",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "안전확인대상생활용품>생활용품>헬스기구>벤치프레스",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "안전확인대상생활용품>섬유>스포츠용구명복(부력보조복)>부력보조복",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "안전확인대상어린이제품>어린이>유아용섬유제품",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "안전확인대상어린이제품>어린이>유아용섬유제품>유아용섬유제품",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "오디오·비디오응용기기>오디오시스템>오디오시스템",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "온열팩>온열팩분말형(주머니난로포함)",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>가습기>가습기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>관상 및 애완용 전기기기>기타",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류 전원을 사용하는 주방용 전동기기>기타주방용전동기기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류 전원을 사용하는 주방용 전동기기>혼합기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류전원을 사용하는 전기찜질기 발 보온기>전기찜질기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류전원을사용하는전격살충기>전격살충기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류전원을사용하는전기찜질기발보온기>전기찜질기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류전원을사용하는주방용전동기기>주서믹서기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류전원을사용하는주방용전동기기>커피분쇄기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>교류전원을사용하는주방용전동기기>후드믹서",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>모발관리기>전기머리인두",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>사우나기기>기타",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>음식물처리기>음식물처리기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>음식물처리기>주방용오물분쇄기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>자동판매기>자동판매기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기가열기기>기타",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기가열기기>필름접착기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기다리미 및 전기프레스기>주름펴기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기다리미및전기프레스기>주름펴기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기액체 가열기기>전기물끓이기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기액체 가열기기>전기보온밥솥",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기액체가열기기>전기물끓이기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기액체가열기기>커피메이커",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기용해기>왁스용해기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기청소기>고압세척기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기청소기>물흡입청소기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기청소기>스팀청소기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전기헬스기구>전기헬스기구",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>전열기구>전열보드",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>주방용 전열기구>기타",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>주방용 전열기구>전기토스터",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>주방용 전열기구>전기프라이팬",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>직류전원을 사용하는 전기찜질기 발보온기>전기찜질기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>팬 레인지후드>레인지후드",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>팬 레인지후드>선풍기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>팬레인지후드>전기냉풍기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>팬레인지후드>환풍기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>폐열회수환기장치>폐열회수환기장치",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>해충퇴치기>전기포충기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기>화장실용 전기기기>자동세정건조식변기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기기기용스위치>스위치>전기기기용스위치",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기용품보호용 부품>퓨즈>온도퓨즈",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기저장장치 구성품>리튬이차전지시스템>리튬이차전지시스템",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전기저장장치구성품>리튬이차전지시스템>리튬이차전지시스템",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전동공구>교류전원을사용하는전동공구>트리밍기등기타전동공구",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전선및전원코드>전선케이블및코드류>코드(공칭단면적0.5~6㎟이하)",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "전선및전원코드>전선케이블및코드류>코드세트",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "정보·통신·사무기기>모니터>모니터 내장형 전자칠판",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "정보·통신·사무기기>문서세단기>문서세단기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "정보·통신·사무기기>코팅기>코팅기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "정보·통신·사무기기>프로젝터>프로젝터",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>그밖의 조명기구>체인형 조명기구",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>그밖의 조명기구>투광조명기구",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>방전램프>형광램프",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>안정기 및 램프제어장치>램프용 전자식안정기",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>안정기 및 램프제어장치>조명기구용컨버터(LED 전원공급장치 포함)",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>일반조명기구>고압방전등기구",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "조명기기>일반조명기구>백열등기구·전기스탠드",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "화학>건전지>알칼리·망간 전지",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "화학>자동차용 타이어>소형 트럭용 타이어",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "화학>자동차용 타이어>트럭 및 버스용 타이어",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    },
+    {
+      "category": "화학>자동차용타이어>승용차용타이어",
+      "total": 1,
+      "flagged": 0,
+      "flagged_pct": 0.0
+    }
+  ]
+}
