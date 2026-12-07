@@ -1,0 +1,322 @@
+{
+  "protocol": "2025-11-25",
+  "tools": [
+    "get_pending_products",
+    "lookup_certification",
+    "lookup_recall",
+    "get_compliance_rules",
+    "validate_product",
+    "run_batch_validation",
+    "get_validation_summary",
+    "analyze_error_patterns",
+    "get_review_queue",
+    "export_review_report"
+  ],
+  "events": [
+    {
+      "tool": "get_pending_products",
+      "input": {
+        "limit_rows": 2
+      },
+      "error": false,
+      "ms": 13.34,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 1,\n  \"batch\": \"729a20ce38110af403714fed5cdf1f4fbaeaaa6ab6be2f8cfbb610793d06e77a\",\n  \"sku\": \"AX-0000\",\n  \"cert\": \"JU07487-19006A\",\n  \"model\": \"EON-CS2C\",\n  \"maker\": \"GUANGDONGMIDEAKITCHENAPPLIANCESMANUFACTURINGCO.LTD\",\n  \"category\": \"전기기기>전자레인지>전자레인지\",\n  \"name\": \"전자레인지(전기오븐전기거치식그릴겸용)\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 2,\n  \"batch\": \"729a20ce38110af403714fed5cdf1f4fbaeaaa6ab6be2f8cfbb610793d06e77a\",\n  \"sku\": \"AX-0001\",\n  \"cert\": \"SU07187-20004C\",\n  \"model\": \"MZ941CLCAT\",\n  \"maker\": \"LG ELECTRONICS TIANJIN APPLIANCES CO. LTD.\",\n  \"category\": \"전기기기>주방용 전열기구>전기오븐기기\",\n  \"name\": \"전기오븐기기(전자레인지전기거치식그릴겸용)\"\n}"
+        }
+      ]
+    },
+    {
+      "tool": "lookup_certification",
+      "input": {
+        "cert": "CB063R4097-20001"
+      },
+      "error": false,
+      "ms": 9.1,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 27169,\n  \"cert\": \"CB063R4097-20001\",\n  \"model\": \"MR-T002\",\n  \"maker\": \"YANTAIHALFTOYSLTD.\",\n  \"category\": \"어린이>완구\",\n  \"name\": \"완구\",\n  \"status\": \"적합\"\n}"
+        }
+      ]
+    },
+    {
+      "tool": "lookup_recall",
+      "input": {
+        "cert": "CB063R4097-20001",
+        "model": "하프토이MR-T002"
+      },
+      "error": false,
+      "ms": 8.16,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 1,\n  \"cert\": \"CB063R4097-20001\",\n  \"model\": \"하프토이MR-T002\",\n  \"hazard\": \"유해물질\"\n}"
+        }
+      ]
+    },
+    {
+      "tool": "get_compliance_rules",
+      "input": {},
+      "error": false,
+      "ms": 8.37,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"candidate\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"번호 또는 모델 일치 리콜 후보를 확인하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"category\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"제품분류를 확인하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"duplicate\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"같은 접수 묶음의 SKU 또는 등록 정보 중복을 확인하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"inactive\",\n  \"severity\": \"HOLD\",\n  \"instruction\": \"과거 원천의 만료·반납·취소·효력상실 상태를 확인하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"insufficient\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"원천 필드 또는 번호 형식을 확인하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"maker\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"제조사 표기를 대조하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"missing\",\n  \"severity\": \"HOLD\",\n  \"instruction\": \"필수 입력값을 보완하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"model\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"모델명과 증빙을 대조하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"multiple\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"인증번호에 해당하는 복수 원천 행을 검토하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"recall\",\n  \"severity\": \"HOLD\",\n  \"instruction\": \"인증번호·모델명 일치 리콜의 적용 범위를 확인하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"status\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"기타 인증상태를 확인하세요\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"code\": \"unknown\",\n  \"severity\": \"REVIEW\",\n  \"instruction\": \"원천에서 번호 미확인. 발급 문서를 확인하세요\"\n}"
+        }
+      ]
+    },
+    {
+      "tool": "validate_product",
+      "input": {
+        "request_id": 1
+      },
+      "error": false,
+      "ms": 11.65,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"state\": \"PASS\",\n  \"issues\": [],\n  \"request\": 1\n}"
+        }
+      ]
+    },
+    {
+      "tool": "run_batch_validation",
+      "input": {
+        "batch": "729a20ce38110af403714fed5cdf1f4fbaeaaa6ab6be2f8cfbb610793d06e77a"
+      },
+      "error": false,
+      "ms": 79.85,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"run\": 1\n}"
+        }
+      ]
+    },
+    {
+      "tool": "get_validation_summary",
+      "input": {
+        "run_id": 1
+      },
+      "error": false,
+      "ms": 8.63,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"state\": \"HOLD\",\n  \"n\": 80\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"state\": \"PASS\",\n  \"n\": 599\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"state\": \"REVIEW\",\n  \"n\": 321\n}"
+        }
+      ]
+    },
+    {
+      "tool": "analyze_error_patterns",
+      "input": {
+        "run_id": 1
+      },
+      "error": false,
+      "ms": 8.01,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"patterns\": [\n    {\n      \"code\": \"duplicate\",\n      \"occurrences\": 100,\n      \"frequency_rank\": 1\n    },\n    {\n      \"code\": \"maker\",\n      \"occurrences\": 100,\n      \"frequency_rank\": 1\n    },\n    {\n      \"code\": \"model\",\n      \"occurrences\": 100,\n      \"frequency_rank\": 1\n    },\n    {\n      \"code\": \"category\",\n      \"occurrences\": 99,\n      \"frequency_rank\": 2\n    },\n    {\n      \"code\": \"missing\",\n      \"occurrences\": 50,\n      \"frequency_rank\": 3\n    }\n  ],\n  \"categories\": [\n    {\n      \"category\": \"모의 입력 오류\",\n      \"total\": 99,\n      \"flagged\": 99,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"생활용품>스키용구>스키바인딩(알파인용)\",\n      \"total\": 2,\n      \"flagged\": 2,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>교류전원을 사용하는 공기청정기>공기청정기\",\n      \"total\": 2,\n      \"flagged\": 2,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>전기온수기>전기온수기\",\n      \"total\": 2,\n      \"flagged\": 2,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기용품보호용부품>퓨즈>퓨즈\",\n      \"total\": 2,\n      \"flagged\": 2,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전원용커패시터및전원필터>커패시터및전원필터>X·Y커패시터\",\n      \"total\": 2,\n      \"flagged\": 2,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"기계금속>가정용압력냄비및압력솥>압력솥\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"기계금속>휴대용예초기의날및보호덮개>휴대용예초기보호덮개\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"생활용품>가스라이터>가스라이터\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"생활용품>기름난로>기름난로\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"생활용품>비비탄총>성인용비비탄총\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"생활용품>비비탄총>청소년용비비탄총\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"안전확인대상생활용품>생활용품>온열팩>온열팩\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"어린이>유아용캐리어\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"어린이>자동차용어린이보호장치\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"오디오·비디오응용기기>디스크플래이어>디스크플래이어\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"오디오·비디오응용기기>오디오프로세서>오디오프로세서(오디오믹서포함)\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"완구\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>구강청결기>구강세척기\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>전기건조기>전기건조기\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>전기건조기>회전형전기건조기\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>전기다리미 및 전기프레스기>스팀다리미\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>전기보온기및전기온장고>전기보온기\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>전기소독기>전기소독기\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>전기온수매트>전기온수매트\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>주방용전열기구>전기오븐기기\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기>직류전원을사용하는전기찜질기발보온기>전기찜질기\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기기기용스위치>스위치>전기기기용 스위치\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기설비용부속품 및 연결부품>전기설비용 부속품 및 연결부품>상호연결커플러\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기설비용부속품및연결부품>전기설비용부속품및연결부품>케이블릴\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전기저장장치 구성품>리튬이차단전지>리튬이차단전지\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전동공구>교류전원을 사용하는 전동공구>트리밍기 등 기타 전동공구\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전동공구>교류전원을사용하는전동공구>전기드라이버\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전동공구>교류전원을사용하는전동공구>전기햄머\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"전동공구>직류전원을 사용하는 충전용 전동공구>기타\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"정보·통신·사무기기>노트북컴퓨터>태블릿 PC\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"정보통신 사무기기>단전지>단전지\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"조명기기>그밖의램프>백열전구\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"조명기기>일반조명기구>PLS조명기구\",\n      \"total\": 1,\n      \"flagged\": 1,\n      \"flagged_pct\": 100.0\n    },\n    {\n      \"category\": \"안전확인대상어린이제품>어린이>완구>완구\",\n      \"total\": 5,\n      \"flagged\": 4,\n      \"flagged_pct\": 80.0\n    },\n    {\n      \"category\": \"오디오·비디오 응용기기>텔레비전수상기>텔레비전수상기\",\n      \"total\": 4,\n      \"flagged\": 3,\n      \"flagged_pct\": 75.0\n    },\n    {\n      \"category\": \"전기기기>유체펌프>유체펌프\",\n      \"total\": 4,\n      \"flagged\": 3,\n      \"flagged_pct\": 75.0\n    },\n    {\n      \"category\": \"안전인증대상어린이제품>어린이>어린이놀이기구>어린이놀이기구\",\n      \"total\": 13,\n      \"flagged\": 9,\n      \"flagged_pct\": 69.2\n    },\n    {\n      \"category\": \"오디오·비디오 응용기기>디스크 플레이어>디스크 플레이어\",\n      \"total\": 3,\n      \"flagged\": 2,\n      \"flagged_pct\": 66.7\n    },\n    {\n      \"category\": \"정보통신사무기기>직류전원장치>직류전원장치\",\n      \"total\": 20,\n      \"flagged\": 11,\n      \"flagged_pct\": 55.0\n    },\n    {\n      \"category\": \"전기용품보호용부품>차단기>누전차단기\",\n      \"total\": 6,\n      \"flagged\": 3,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>전기액체가열기기>전기보온밥솥\",\n      \"total\": 4,\n      \"flagged\": 2,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기용스위치>스위치>전자식스위치\",\n      \"total\": 4,\n      \"flagged\": 2,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"조명기기>일반조명기구>투광조명기구\",\n      \"total\": 4,\n      \"flagged\": 2,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"생활용품>헬스기구>스텝퍼\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"안전확인대상어린이제품>어린이>학용품>학용품\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"어린이>유모차\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"어린이>유아용의자\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"어린이>합성수지제 어린이제품\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>모발관리기>모발건조기\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>전기담요및매트전기침대>전기요\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>전기담요및매트전기침대>전기침대\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>전기세탁기및탈수기>전기세탁기\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>전기액체 가열기기>전기냄비\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>전기충전기>전기충전기\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>주방용 전열기구>핫플레이트\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>폐열 회수 환기장치>폐열 회수 환기장치\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기설비용부속품및연결부품>전기설비용부속품및연결부품>전기기기용접속기류(전원분배기포함)\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기용품보호용부품>퓨즈>온도퓨즈\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"조명기기>그밖의 램프>LED램프(모듈)\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"조명기기>그밖의조명기구>할로겐등기구\",\n      \"total\": 2,\n      \"flagged\": 1,\n      \"flagged_pct\": 50.0\n    },\n    {\n      \"category\": \"전기기기>전기냉장·냉동기기>전기냉장·냉동기기\",\n      \"total\": 18,\n      \"flagged\": 8,\n      \"flagged_pct\": 44.4\n    },\n    {\n      \"category\": \"오디오·비디오응용기기>텔레비전수상기>텔레비전수상기\",\n      \"total\": 9,\n      \"flagged\": 4,\n      \"flagged_pct\": 44.4\n    },\n    {\n      \"category\": \"어린이>어린이놀이기구\",\n      \"total\": 35,\n      \"flagged\": 15,\n      \"flagged_pct\": 42.9\n    },\n    {\n      \"category\": \"전기기기>팬레인지후드>선풍기\",\n      \"total\": 7,\n      \"flagged\": 3,\n      \"flagged_pct\": 42.9\n    },\n    {\n      \"category\": \"조명기기>안정기및램프제어장치>조명기구용컨버터(LED전원공급장치포함)\",\n      \"total\": 20,\n      \"flagged\": 8,\n      \"flagged_pct\": 40.0\n    },\n    {\n      \"category\": \"전기기기>교류 전원을 사용하는 주방용 전동기기>후드믹서\",\n      \"total\": 5,\n      \"flagged\": 2,\n      \"flagged_pct\": 40.0\n    },\n    {\n      \"category\": \"전기용품보호용부품>차단기>배선용차단기\",\n      \"total\": 5,\n      \"flagged\": 2,\n      \"flagged_pct\": 40.0\n    },\n    {\n      \"category\": \"어린이>유아용섬유제품\",\n      \"total\": 64,\n      \"flagged\": 25,\n      \"flagged_pct\": 39.1\n    },\n    {\n      \"category\": \"정보·통신·사무기기>전지(충전지만해당)>전지\",\n      \"total\": 49,\n      \"flagged\": 19,\n      \"flagged_pct\": 38.8\n    },\n    {\n      \"category\": \"조명기기>일반조명기구>LED등기구\",\n      \"total\": 34,\n      \"flagged\": 13,\n      \"flagged_pct\": 38.2\n    },\n    {\n      \"category\": \"전기기기>교류전원을사용하는공기청정기>공기청정기\",\n      \"total\": 8,\n      \"flagged\": 3,\n      \"flagged_pct\": 37.5\n    },\n    {\n      \"category\": \"어린이>학용품\",\n      \"total\": 11,\n      \"flagged\": 4,\n      \"flagged_pct\": 36.4\n    },\n    {\n      \"category\": \"어린이>완구\",\n      \"total\": 130,\n      \"flagged\": 46,\n      \"flagged_pct\": 35.4\n    },\n    {\n      \"category\": \"정보·통신·사무기기>전지(충전지만 해당)>전지\",\n      \"total\": 26,\n      \"flagged\": 9,\n      \"flagged_pct\": 34.6\n    },\n    {\n      \"category\": \"정보·통신·사무기기>컴퓨터용 전원공급장치>컴퓨터용 전원공급장치\",\n      \"total\": 9,\n      \"flagged\": 3,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"전기설비용부속품및연결부품>전기설비용부속품및연결부품>플러그및콘센트\",\n      \"total\": 6,\n      \"flagged\": 2,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"생활용품>이륜자전거>전기자전거\",\n      \"total\": 3,\n      \"flagged\": 1,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"전기기기>전기냉장·냉동기기>제빙기\",\n      \"total\": 3,\n      \"flagged\": 1,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"전기기기>전기세탁기 및 탈수기>전기세탁기\",\n      \"total\": 3,\n      \"flagged\": 1,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"전기기기>전기액체가열기기>전기냄비\",\n      \"total\": 3,\n      \"flagged\": 1,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"전기기기>전기차 충전기>전기차 충전기\",\n      \"total\": 3,\n      \"flagged\": 1,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"전기기기>주방용전열기구>핫플레이트\",\n      \"total\": 3,\n      \"flagged\": 1,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"전기기기용스위치>전자개폐기>전자개폐기\",\n      \"total\": 3,\n      \"flagged\": 1,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"전기용품보호용 부품>차단기>배선용차단기\",\n      \"total\": 3,\n      \"flagged\": 1,\n      \"flagged_pct\": 33.3\n    },\n    {\n      \"category\": \"정보·통신·사무기기>컴퓨터용전원공급장치>컴퓨터용전원공급장치\",\n      \"total\": 10,\n      \"flagged\": 3,\n      \"flagged_pct\": 30.0\n    },\n    {\n      \"category\": \"정보·통신·사무기기>프린터>프린터\",\n      \"total\": 7,\n      \"flagged\": 2,\n      \"flagged_pct\": 28.6\n    },\n    {\n      \"category\": \"정보·통신·사무기기>모니터>모니터\",\n      \"total\": 16,\n      \"flagged\": 4,\n      \"flagged_pct\": 25.0\n    },\n    {\n      \"category\": \"전기기기>화장실용전기기기>자동세정건조식변기\",\n      \"total\": 4,\n      \"flagged\": 1,\n      \"flagged_pct\": 25.0\n    },\n    {\n      \"category\": \"전기기기용스위치>스위치>전자식 스위치\",\n      \"total\": 4,\n      \"flagged\": 1,\n      \"flagged_pct\": 25.0\n    },\n    {\n      \"category\": \"조명기기>백열등기구>백열등기구·전기스탠드\",\n      \"total\": 9,\n      \"flagged\": 2,\n      \"flagged_pct\": 22.2\n    },\n    {\n      \"category\": \"전기기기>냉방기>냉방기\",\n      \"total\": 10,\n      \"flagged\": 2,\n      \"flagged_pct\": 20.0\n    },\n    {\n      \"category\": \"어린이>어린이 놀이기구\",\n      \"total\": 23,\n      \"flagged\": 4,\n      \"flagged_pct\": 17.4\n    },\n    {\n      \"category\": \"전기기기>주방용전열기구>기타\",\n      \"total\": 6,\n      \"flagged\": 1,\n      \"flagged_pct\": 16.7\n    },\n    {\n      \"category\": \"어린이>유아용 섬유제품\",\n      \"total\": 25,\n      \"flagged\": 4,\n      \"flagged_pct\": 16.0\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "tool": "get_review_queue",
+      "input": {
+        "run_id": 1
+      },
+      "error": false,
+      "ms": 15.57,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 600,\n  \"cert\": \"CB017R035-1006\",\n  \"model\": \"0639469-017\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"duplicate\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 601,\n  \"cert\": \"CB017R035-1006\",\n  \"model\": \"0639469-017\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"duplicate\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 602,\n  \"cert\": \"HU071189-18003B\",\n  \"model\": \"모의 모델\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"maker,model\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 604,\n  \"cert\": \"AXTEST-603\",\n  \"model\": \"SKJH-150F\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"unknown\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 605,\n  \"cert\": \"CB017H077-0008\",\n  \"model\": \"모의 입력 오류\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"model\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 606,\n  \"cert\": \"HG05001-14617D\",\n  \"model\": \"HGE125L4P100/300/500/1000MA0-0.2-0.5-1.0S100A\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"maker\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 607,\n  \"cert\": \"HU072701-21006A\",\n  \"model\": \"CH0381-4201000KB\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"category,duplicate\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 608,\n  \"cert\": \"HU072701-21006A\",\n  \"model\": \"CH0381-4201000KB\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"category,duplicate\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 609,\n  \"cert\": \"SH07016-19001C\",\n  \"model\": \"모의 모델\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"maker,model\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 611,\n  \"cert\": \"AXTEST-610\",\n  \"model\": \"FM9011\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"unknown\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 612,\n  \"cert\": \"CB015C0021-0001\",\n  \"model\": \"모의 입력 오류\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"model\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 613,\n  \"cert\": \"SU07706-21001\",\n  \"model\": \"90616337-01\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"maker\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 614,\n  \"cert\": \"CB061R6804-2008\",\n  \"model\": \"550378\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"category,duplicate\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 615,\n  \"cert\": \"CB061R6804-2008\",\n  \"model\": \"550378\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"category,duplicate\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 616,\n  \"cert\": \"SU12010-21001\",\n  \"model\": \"모의 모델\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"maker,model\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 618,\n  \"cert\": \"AXTEST-617\",\n  \"model\": \"EH-NA98\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"unknown\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 619,\n  \"cert\": \"CB014R1341-0008\",\n  \"model\": \"모의 입력 오류\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"model\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 620,\n  \"cert\": \"XU070512-21001A\",\n  \"model\": \"PU-L600M\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"maker\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 621,\n  \"cert\": \"XU101788-22008A\",\n  \"model\": \"WI22-PB10K-01\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"category,duplicate\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 622,\n  \"cert\": \"XU101788-22008A\",\n  \"model\": \"WI22-PB10K-01\",\n  \"state\": \"REVIEW\",\n  \"issues\": \"category,duplicate\"\n}"
+        }
+      ]
+    },
+    {
+      "tool": "export_review_report",
+      "input": {
+        "run_id": 1
+      },
+      "error": false,
+      "ms": 269.31,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"file\": \"review-1.xlsx\",\n  \"bytes\": 141973\n}"
+        }
+      ]
+    },
+    {
+      "tool": "get_review_queue",
+      "input": {
+        "run_id": 1,
+        "state": "HOLD",
+        "limit_rows": 2
+      },
+      "error": false,
+      "ms": 9.58,
+      "output": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 603,\n  \"cert\": \"\",\n  \"model\": \"레이스보넷\",\n  \"state\": \"HOLD\",\n  \"issues\": \"missing\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 610,\n  \"cert\": \"\",\n  \"model\": \"P2723QEF\",\n  \"state\": \"HOLD\",\n  \"issues\": \"missing\"\n}"
+        }
+      ]
+    },
+    {
+      "tool": "get_pending_products",
+      "input": {
+        "limit_rows": 101
+      },
+      "error": true,
+      "ms": 6.06,
+      "output": [
+        {
+          "type": "text",
+          "text": "Error executing tool get_pending_products: 입력 또는 데이터 상태를 확인하세요"
+        }
+      ]
+    }
+  ]
+}

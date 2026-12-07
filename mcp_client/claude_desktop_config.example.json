@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "compliance-ax": {
+      "command": "/ABS/compliance-ax/.venv/bin/python",
+      "args": [
+        "/ABS/compliance-ax/mcp_client/launch.py"
+      ]
+    }
+  }
+}
